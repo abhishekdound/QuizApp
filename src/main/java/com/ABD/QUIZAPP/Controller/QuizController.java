@@ -1,6 +1,7 @@
 package com.ABD.QUIZAPP.Controller;
 
 import com.ABD.QUIZAPP.Model.QuestionWrapper;
+import com.ABD.QUIZAPP.Model.Response;
 import com.ABD.QUIZAPP.Service.QuizService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -41,6 +42,12 @@ public class QuizController {
             e.printStackTrace();
         }
         return new ResponseEntity<>("Not Created",HttpStatus.BAD_REQUEST);
+    }
+
+    @PostMapping("/submit/{id}")
+    @ResponseBody
+    public ResponseEntity<?> submitQuiz(@PathVariable("id") Integer id,@RequestBody List<Response>responseList){
+        return quizService.calculateResult(id,responseList);
     }
 
 
